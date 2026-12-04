@@ -1,0 +1,17 @@
+# ORIGINAL QUERY TEXT UNAVAILABLE
+#
+# The exact SPARQL query used during the initial Colab ingestion session was
+# not preserved. This file is a provenance note, not an executable query and
+# not a reconstruction of the original request.
+#
+# Endpoint: https://query.wikidata.org/sparql
+# Format: JSON
+# Retrieval date: 2026-12-04
+# Documented selection criteria:
+#   - Country: Greece (wd:Q41)
+#   - Entity classes: archaeological sites (wd:Q839954) and museums (wd:Q33506)
+#   - Geographic coordinates (wdt:P625)
+#   - UNESCO designation (wdt:P1435 = wd:Q9259)
+#   - At least five Wikipedia sitelinks
+#   - Exclude administrative city/island classes wd:Q515, wd:Q23442, wd:Q1234255
+#   - Result limit: 220

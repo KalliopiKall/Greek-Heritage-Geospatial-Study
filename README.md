@@ -1,5 +1,9 @@
 # Shadows of Antiquity
 
+**Author:** Kalliopi Kallia  
+**Affiliation:** MSc in Digital Humanities (Data Analytics Specialization), National and Kapodistrian University of Athens  
+**License:** CC BY 4.0
+
 ## Overview
 
 An exploratory geospatial and multi-source data fusion study of heat exposure, visitor-demand proxies and EV access at Greek archaeological sites and museums. The cleaned location dataset contains **191 mapped locations representing 188 unique Wikidata entities**. Statistical analyses use one aggregated row per entity while the interactive map retains every location.
@@ -14,18 +18,45 @@ An exploratory geospatial and multi-source data fusion study of heat exposure, v
 ## Key Findings
 
 - **RQ1:** Archaeological entities averaged **29.18 days above 35°C**, compared with **39.39** for museums (**Welch p = 0.01154, Cohen’s d = −0.406**). Their mean distance to the nearest EV charger was **3.61 km**, versus **0.98 km** for museums (**p = 4.91 × 10⁻⁵, d = 0.512**). Peak-temperature means did not differ significantly (**p = 0.13126**).
-- **RQ2:** The UNESCO group contains only **3 entities**. The visitor-proxy difference was not significant (**Welch p = 0.91224; Mann–Whitney p = 0.83896**). Charger-density results disagree (**Welch p = 1.33 × 10⁻¹³; Mann–Whitney p = 0.16217**) and are treated as **statistically inconclusive**, with high non-UNESCO counts concentrated in central Athens.
+- **RQ2:** The UNESCO group contains only **3 entities**. The visitor-proxy difference was not significant (**Welch p = 0.91224; Mann–Whitney p = 0.83896**). Charger-density results disagree (**Welch p = 1.33 × 10⁻²; Mann–Whitney p = 0.16217**) and are treated as **statistically inconclusive**, with high non-UNESCO counts concentrated in central Athens.
 - **RQ3:** The Parthenon had the highest exploratory `mismatch_score` (**0.373**). Alternative visitor/heat weights produced Spearman rank correlations of **0.9572** and **0.9608** against the equal-weight ranking. This score is a heuristic, not a validated vulnerability index.
 - **RQ4:** The selected **k = 4** solution is seed-stable (mean and minimum pairwise ARI **1.000**) and supports four interpretable management profiles. **k = 6** had the highest silhouette score (**0.4199**, compared with **0.4001** for k = 4), so k = 4 was retained for interpretability rather than as a unique statistical optimum.
 - **Spatial analysis:** Global Moran’s I was positive and permutation-significant for k = 4, 6 and 8 (**I = 0.73520, 0.71205 and 0.69647; p = 0.001** for each). After local FDR correction, **34 high–high** and **45 low–low** entities were identified.
 - **Heat trends:** **8 of 10** Mann–Kendall trends remain significant after Benjamini–Hochberg correction; **none** survive Bonferroni correction. The 2030 values are linear Sen’s-slope extrapolations under historical rates, not climate forecasts.
 - **Road access:** Among 15 modelled OSRM routes, road-to-straight-line ratios ranged from **1.08 to 7.15**. These are modelled driving estimates, not observed journeys or live-traffic times.
 
+## Visual Highlights
+
+[![Spatial risk archetypes](plots/rq4_spatial_risk_archetypes.png)](plots/rq4_spatial_risk_archetypes.png)
+
+[![Typology and climate exposure](plots/rq1_typology_exposure.png)](plots/rq1_typology_exposure.png)
+
+- [Interactive heritage-site map](plots/greece_heritage_interactive_map.html)
+- [Interactive thermal–demand plot](plots/rq3_thermal_demand_misalignment.html)
+
+## Related Work & Literature Positioning
+
+This study sits at the intersection of two recent Mediterranean research streams.
+
+- **Stream A — Cultural Heritage, Extreme Heat & Carrying Capacity:** Tringa et al. (2026) examine heating and cooling degree days in Thessaloniki and Delphi, situating thermal stress and climate-energy relationships in cultural-heritage settings. The 2024 PLINIUS Conference addresses climate risks for Greek UNESCO sites. Regional overtourism and heatwave research in Crete (2025) contributes a management perspective in which visitor pressure and extreme heat can interact across destinations.
+- **Stream B — Cultural Tourism & Sustainable Mobility / Electromobility:** Zouridaki (2024), in the *International Journal of Tourism Research*, examines slow-mobility policies along cultural routes. Greek tourist transport electrification research published in *Sustainability* in 2025 provides a complementary mobility and infrastructure context.
+
+The project combines these perspectives through exploratory heat exposure, visitor-demand proxies, spatial clustering and EV-access measures. It therefore tests data-integrative patterns rather than reproducing a particular carrying-capacity or transport model.
+
+## Key References
+
+- Anselin, L. (1995). Local indicators of spatial association—LISA. *Geographical Analysis*, 27(2), 93–115.
+- Tringa, I., et al. (2026). Heating and cooling degree-day analysis for Thessaloniki and Delphi.
+- Zouridaki, C. (2024). Slow-mobility policies along cultural routes. *International Journal of Tourism Research*.
+- ELSTAT. *SCI21*: Admissions to archaeological sites and museums by month; Tables 01 and 04, July 2026 release: https://www.statistics.gr/en/statistics/-/publication/SCI21/2026-M07
+- M.Y.F.A.H. EV charger registry distributed through data.gov.gr: https://data.gov.gr/dataset/7293d8cd-c2a9-41a8-ba01-0678806aaa56
+- NASA POWER daily meteorological data: https://power.larc.nasa.gov/
+
 ## Methodology & Limitations
 
 This project is an **exploratory geospatial and multi-source data fusion framework**. It reports descriptive patterns and associations to support further investigation, not causal effects or validated intervention outcomes.
 
-- Visitor counts are **sitelink-weighted demand proxies** disaggregated from ELSTAT category totals for the full **2025 calendar year (January–December 2025)**; the peak-month proxy uses **August 2025** totals. For each category, a site’s weight is its Wikidata sitelink count divided by the category’s total sitelinks. The resulting values are not observed monument admissions.
+- Visitor counts are **sitelink-weighted demand proxies** disaggregated from ELSTAT category totals for the full **2025 calendar year (January–December 2025)**; the peak-month proxy uses **August 2025** totals. For each category, a site's weight is its Wikidata sitelink count divided by the category's total sitelinks. The resulting values are not observed monument admissions.
 - The transparent RQ3 composite is calculated in the notebook: `visitor_norm = (peak_month_visitors - min) / (max - min)`, `heat_norm = (days_over_35c - min) / (max - min)` and `mismatch_score = visitor_norm * heat_norm`, using min/max values from the 188-entity analytical frame.
 - The legacy `estimated_annual_visitor_pressure` field is present in the pre-integrated source, but its exact upstream min-max/weighted normalization is unavailable. It is not used for the notebook’s inferential tests or the RQ3 composite.
 - **k = 4** K-Means clustering was retained over **k = 6**, which has the highest silhouette score, for policy interpretability across four management archetypes. The archetypes are descriptive profiles, not validated vulnerability classes.

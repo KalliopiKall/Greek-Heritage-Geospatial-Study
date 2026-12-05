@@ -105,8 +105,11 @@ Prior to statistical modeling, the merged dataset underwent four automated quali
 
 * **Group Comparisons (`RQ1` & `RQ2`):** Differences in extreme heatwave days (`T2M_MAX ≥ 35.0°C`), peak temperature (`peak_temp_max`), EV charger proximity (`nearest_ev_km`), local charger density (`ev_chargers_within_5km`) and visitor-demand proxies across heritage typologies (`RQ1`) and UNESCO status (`RQ2`) are evaluated using both parametric **Welch’s two-sample t-tests** (reporting Cohen’s $d$ effect sizes) and non-parametric **Mann–Whitney $U$ tests** to account for distributional skewness.
 * **Thermal–Demand Mismatch Heuristic (`RQ3`):** To identify sites where peak summer crowding overlaps with high thermal exposure, an exploratory composite score is calculated via min–max normalization across the 188-entity frame:
-  $$\text{mismatch\_score} = \text{visitor\_norm} \times \text{heat\_norm}$$
-  where $\text{visitor\_norm}$ scales `peak_month_visitors` and $\text{heat\_norm}$ scales `days_over_35c` to $[0, 1]$. Ranking stability is tested via **Spearman rank-order correlations ($\rho$)** against alternative weighting regimes (`60/40` and `40/60`).
+
+$$\mathrm{mismatch\_score} = \mathrm{visitor\_norm} \times \mathrm{heat\_norm}$$
+
+  where $\mathrm{visitor\_norm}$ scales `peak_month_visitors` and $\mathrm{heat\_norm}$ scales `days_over_35c` to $[0, 1]$. Ranking stability is tested via **Spearman rank-order correlations ($\rho$)** against alternative weighting regimes (`60/40` and `40/60`).
+
 * **Unsupervised Archetype Segmentation (`RQ4`):** Standardized scores across heatwave exposure, peak visitor demand and Winsorized EV distance are segmented using **K-Means clustering ($k = 4$)** (`n_init = 20`, `random_state = 42`). Cluster selection is benchmarked across $k = 2\text{ to }6$ using **Silhouette scores** and verified for seed stability via pairwise **Adjusted Rand Index (ARI)** across 20 random initializations.
 * **Spatial Autocorrelation & Hotspot Detection:** Geographic clustering of the mismatch score is tested using **Global Moran’s $I$** (`999` permutations) across $k = 4, 6$ and $8$ nearest-neighbor spatial weight matrices (`libpysal` / `esda`), followed by **Local Indicators of Spatial Association (LISA)** with Benjamini–Hochberg false discovery rate (FDR) correction ($q < 0.05$; Anselin, 1995).
 * **Multi-Year Heatwave Trends & Road Accessibility:** Eleven-year annual heatwave counts (`2015–2025`) for the top ten mismatch entities are evaluated using non-parametric **Mann–Kendall trend tests** and **Sen’s slope** estimators (`pymannkendall`), adjusted for multiple testing under both **Benjamini–Hochberg (FDR)** and **Bonferroni** thresholds.

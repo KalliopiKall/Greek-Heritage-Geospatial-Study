@@ -78,6 +78,7 @@ See the notebook’s **Data Provenance & Variable Definitions** section for retr
 - **UNESCO World Heritage Centre (2025).** *Climate Change in Mediterranean World Heritage Cities*. Paris: UNESCO. https://unesco.org
 
 
+
 ## Licensing & Attributions
 
 Original project documentation and notebook materials are released under CC BY 4.0. Please attribute third-party sources separately:
